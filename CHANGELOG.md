@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file (at least to the extent possible, I am not infallible sadly).
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## 4.0.0 — Unreleased
+## 4.0.0
 
 ### Added/Changed
 
