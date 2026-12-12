@@ -84,8 +84,6 @@ defmodule Timex.Parse.DateTime.Tokenizers.Default do
           "ISOweek",
           "ISOdate",
           "ISOtime",
-          "ISOz",
-          "ISO",
           "ISO:Extended",
           "ISO:Extended:Z",
           "ISO:Basic",

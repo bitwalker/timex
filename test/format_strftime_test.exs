@@ -274,6 +274,9 @@ defmodule DateFormatTest.FormatStrftime do
     assert {:ok, "0"} = format(dt_without, "%-f")
     assert {:ok, "12345"} = format(dt_with_5, "%-f")
     assert {:ok, " 12345"} = format(dt_with_5, "%_f")
+    assert {:ok, "000000012345"} = format(dt_with_5, "%12f")
+    assert {:ok, "       12345"} = format(dt_with_5, "%_12f")
+    assert {:ok, "12345"} = format(dt_with_5, "%-12f")
   end
 
   test "format %L" do
