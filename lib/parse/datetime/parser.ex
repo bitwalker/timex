@@ -126,9 +126,9 @@ defmodule Timex.Parse.DateTime.Parser do
             mm = Map.get(mapped, :min, 0)
             ss = Map.get(mapped, :sec, 0)
             us = Map.get(mapped, :sec_fractional, {0, 0})
-            naive = Timex.NaiveDateTime.new!(y, m, d, h, mm, ss, us)
 
-            with %DateTime{} = datetime <- Timex.Timezone.convert(naive, tzname) do
+            with {:ok, naive} <- NaiveDateTime.new(y, m, d, h, mm, ss, us),
+                 %DateTime{} = datetime <- Timex.Timezone.convert(naive, tzname) do
               {:ok, datetime}
             end
 
@@ -532,7 +532,9 @@ defmodule Timex.Parse.DateTime.Parser do
         %{date | :microsecond => Timex.DateTime.Helpers.construct_microseconds(value * 1_000, -1)}
 
       :sec_epoch ->
-        DateTime.from_unix!(value)
+        with {:ok, datetime} <- DateTime.from_unix(value) do
+          datetime
+        end
 
       am_pm when am_pm in [:am, :AM] ->
         cond do
@@ -631,12 +633,14 @@ defmodule Timex.Parse.DateTime.Parser do
 
     # See https://en.wikipedia.org/wiki/ISO_week_date#Calculating_an_ordinal_or_month_date_from_a_week_date
     ordinal = value * 7 + dow11 - (dow14 + 3)
-    {year, month, day} = Timex.Helpers.iso_day_to_date_tuple(y, ordinal)
 
-    %Date{year: year, month: month, day: day} =
-      Timex.Date.beginning_of_week(Timex.Date.new!(year, month, day))
+    with {year, month, day} when is_integer(year) <-
+           Timex.Helpers.iso_day_to_date_tuple(y, ordinal) do
+      %Date{year: year, month: month, day: day} =
+        Timex.Date.beginning_of_week(Timex.Date.new!(year, month, day))
 
-    %{datetime | year: year, month: month, day: day}
+      %{datetime | year: year, month: month, day: day}
+    end
   end
 
   defp shift_to_week_of_year(weekstart, %{year: y} = datetime, value) when is_integer(value) do

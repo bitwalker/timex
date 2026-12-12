@@ -504,6 +504,24 @@ defmodule DateFormatTest.ParseDefault do
     assert {:error, "Expected 2 digit month."} = Timex.parse("2017-", "{ISO:Extended}")
   end
 
+  test "out-of-range ISO 8601 fields with an offset return errors" do
+    for directive <- ["{ISO:Extended}", "{RFC3339}"] do
+      assert {:error, :invalid_time} = parse("2026-12-06T24:00:00+00", directive)
+      assert {:error, :invalid_time} = parse("2026-12-06T24:00:00Z", directive)
+      assert {:error, :invalid_date} = parse("2026-02-30T10:00:00+02:00", directive)
+    end
+  end
+
+  test "out-of-range seconds since the epoch return an error" do
+    assert {:error, :invalid_unix_time} = parse("6666666666666", "{s-epoch}")
+  end
+
+  test "ISO weeks outside of the year return an error" do
+    assert {:error, :invalid_day} = parse("2026-W00", "{ISOweek}")
+    assert {:error, :invalid_day} = parse("2027-W53", "{ISOweek}")
+    assert {:ok, ~N[2026-12-28 00:00:00]} = parse("2026-W53", "{ISOweek}")
+  end
+
   test "can parse a date/time using a specific locale" do
     expected = ~N[2017-06-28 12:34:56]
     {:ok, d} = Timex.lformat(expected, "{ANSIC}", "ru")

@@ -412,6 +412,8 @@ defmodule Timex.Timezone do
     String.to_integer(input) * 3600
   end
 
+  defp parse_offset(_), do: {:error, :invalid_offset}
+
   def total_offset(%TimezoneInfo{offset_std: std, offset_utc: utc}) do
     utc + std
   end

@@ -97,6 +97,20 @@ defmodule DateFormatTest.ParseStrftime do
     assert Timex.parse!(input_datetime_str, "%B %d, %Y %r %Z", :strftime) == expected_datetime
   end
 
+  test "out-of-range seconds since the epoch return an error" do
+    assert {:error, :invalid_unix_time} = parse("06666666666666 Dec 2026", "%s %b %Y")
+  end
+
+  test "ISO week 00 returns an error" do
+    assert {:error, :invalid_day} = parse("0606 Dec 00", "%s %b %V")
+    assert {:error, :invalid_day} = parse("2026 00", "%Y %V")
+  end
+
+  test "offsets which are not numbers return an error" do
+    assert {:error, :invalid_offset} = parse("06 Dec -P000", "%d %b %Z")
+    assert {:error, :invalid_offset} = parse("06 Dec -P000", "%d %b %Z%Z")
+  end
+
   defp parse(date, fmt) do
     Timex.parse(date, fmt, :strftime)
   end
