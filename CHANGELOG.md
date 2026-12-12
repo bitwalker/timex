@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file (at least to the extent possible, I am not infallible sadly).
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Return errors instead of raising when parsing out-of-range ISO 8601 fields with
+  an offset, out-of-range Unix times, offsets which are not numbers, and ISO
+  weeks outside of the year (#807, #808, #809, #810).
+
 ## 4.0.0 — Unreleased
 
 ### Added/Changed
