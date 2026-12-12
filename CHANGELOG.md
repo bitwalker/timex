@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file (at least to the extent possible, I am not infallible sadly).
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Return errors instead of raising for the incomplete `{ISO}` and `{ISOz}`
+  directives (#805).
+- Apply `%f` widths above 6 as the minimum width instead of raising (#806).
+
 ## 4.0.0 — Unreleased
 
 ### Added/Changed

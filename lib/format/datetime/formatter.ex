@@ -678,9 +678,8 @@ defmodule Timex.Format.DateTime.Formatter do
 
     max =
       case Keyword.get(width, :max) do
-        nil -> 6
-        n when n > 6 -> n
-        _ -> 6
+        nil -> max(min, 6)
+        n -> n |> max(min) |> max(6)
       end
 
     pad_numeric(us, flags, width_spec(min..max))
